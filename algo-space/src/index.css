@@ -1,0 +1,409 @@
+/* Tailwind v4 — CSS-first config, no tailwind.config.js */
+@import "tailwindcss";
+
+/* ============================================
+   DESIGN TOKENS — Never override these
+   ============================================ */
+@theme {
+  /* Background layers */
+  --color-bg:         #050510;
+  --color-bg-2:       #080818;
+  --color-bg-card:    #0b0b1a;
+
+  /* Surfaces (glassmorphism) */
+  --color-surface:    rgba(255, 255, 255, 0.03);
+  --color-surface-2:  rgba(255, 255, 255, 0.06);
+
+  /* Neon accents */
+  --color-neon-blue:    #00d4ff;
+  --color-neon-purple:  #a855f7;
+  --color-neon-cyan:    #06ffd4;
+  --color-neon-pink:    #f472b6;
+
+  /* Text */
+  --color-text:       #f0f0ff;
+  --color-muted:      rgba(240, 240, 255, 0.45);
+  --color-dim:        rgba(240, 240, 255, 0.2);
+
+  /* Borders */
+  --color-border:       rgba(255, 255, 255, 0.07);
+  --color-border-glow:  rgba(0, 212, 255, 0.25);
+
+  /* Fonts */
+  --font-display: 'Syne', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+
+  /* Border radius */
+  --radius-card:  20px;
+  --radius-btn:   12px;
+  --radius-pill:  999px;
+}
+
+/* ============================================
+   BASE RESET
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  cursor: none; /* Custom cursor */
+}
+
+/* ============================================
+   TYPOGRAPHY SCALE
+   ============================================ */
+.font-display { font-family: var(--font-display); }
+.font-mono    { font-family: var(--font-mono); }
+
+.text-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.text-section {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.text-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.text-body {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.text-code {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* ============================================
+   GLASSMORPHISM CARD
+   ============================================ */
+.glass-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 2rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.glass-card:hover {
+  border-color: var(--color-border-glow);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.12);
+}
+
+/* ============================================
+   NEON BUTTON
+   ============================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, var(--color-neon-blue), var(--color-neon-purple));
+  color: #fff;
+  border: none;
+  cursor: none;
+  position: relative;
+  overflow: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-neon-purple), var(--color-neon-cyan));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-primary span { position: relative; z-index: 1; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  background: transparent;
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+  cursor: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  color: var(--color-text);
+  border-color: var(--color-border-glow);
+}
+
+/* ============================================
+   TAG / PILL
+   ============================================ */
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  background: rgba(0, 212, 255, 0.06);
+  color: var(--color-neon-blue);
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tag-pill::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-neon-blue);
+  box-shadow: 0 0 6px var(--color-neon-blue);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.7); }
+}
+
+/* ============================================
+   CURSOR
+   ============================================ */
+.cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--color-neon-blue);
+  box-shadow: 0 0 8px var(--color-neon-blue);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 212, 255, 0.5);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease,
+              border-color 0.2s ease, background 0.2s ease;
+}
+
+.cursor-ring.hover {
+  width: 48px; height: 48px;
+  background: rgba(0, 212, 255, 0.06);
+  border-color: var(--color-neon-blue);
+}
+
+/* ============================================
+   SCROLL PROGRESS BAR
+   ============================================ */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(
+    90deg,
+    var(--color-neon-blue),
+    var(--color-neon-purple),
+    var(--color-neon-cyan)
+  );
+  z-index: 9999;
+  box-shadow: 0 0 12px var(--color-neon-blue);
+  pointer-events: none;
+}
+
+/* ============================================
+   SECTION NAV (left edge pills)
+   ============================================ */
+.section-nav {
+  position: fixed;
+  left: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  z-index: 100;
+}
+
+.section-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: none;
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+
+.section-nav-item.active { opacity: 1; }
+
+.section-nav-item .dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--color-neon-blue);
+  transition: width 0.3s ease;
+}
+
+.section-nav-item.active .dot { width: 20px; border-radius: 2px; }
+
+.section-nav-item .label {
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+  color: var(--color-neon-blue);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.section-nav-item.active .label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ============================================
+   SECTION SHARED
+   ============================================ */
+.section-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.section-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   NEON GLOW UTILITIES
+   ============================================ */
+.glow-blue   { box-shadow: 0 0 40px rgba(0, 212, 255, 0.18); }
+.glow-purple { box-shadow: 0 0 40px rgba(168, 85, 247, 0.18); }
+.glow-cyan   { box-shadow: 0 0 60px rgba(6, 255, 212, 0.12); }
+
+.text-glow-blue   { text-shadow: 0 0 30px rgba(0, 212, 255, 0.6); }
+.text-glow-purple { text-shadow: 0 0 30px rgba(168, 85, 247, 0.6); }
+.text-glow-cyan   { text-shadow: 0 0 30px rgba(6, 255, 212, 0.6); }
+
+/* ============================================
+   GRADIENT TEXT
+   ============================================ */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-neon-blue), var(--color-neon-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-2 {
+  background: linear-gradient(135deg, var(--color-neon-purple), var(--color-neon-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   SECTION DIVIDER
+   ============================================ */
+.divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-border-glow),
+    transparent
+  );
+  margin: 0 auto;
+  max-width: 800px;
+}
+
+/* ============================================
+   NOISE TEXTURE OVERLAY (depth effect)
+   ============================================ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9997;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .section-nav { display: none; }
+  .cursor-dot, .cursor-ring { display: none; }
+  body { cursor: auto; }
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
